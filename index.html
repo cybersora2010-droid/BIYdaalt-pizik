@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Монголд машин ба физик</title>
+<meta name="claude:search" content="Монголын нөхцөлд машинд юу тохиолддогийг физикээр тайлбарласан сайт. Тоормосны зам, дугуйн даралтыг тооцоолж үзнэ. Physics of cars in Mongolian winter and roads.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eaf1f5;--card:#fff;--ink:#132a3a;--mute:#4d6676;--road:#20303b;--line:#f4b400;--blue:#0b6e99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c26;--card:#182a37;--ink:#e8f1f6;--mute:#9db4c2;--road:#060d12;--blue:#62c4ec}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c26;--card:#182a37;--ink:#e8f1f6;--mute:#9db4c2;--road:#060d12;--blue:#62c4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 18px 48px}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:0 0 8px;font-weight:800}
+h2{font-size:1.3rem;margin:36px 0 6px;color:var(--blue)}
+p{margin:6px 0}
+.calc{background:var(--card);border-radius:12px;padding:18px;margin-top:20px}
+label{display:block;margin:10px 0 2px;color:var(--mute)}
+input,select{width:100%;font:inherit;accent-color:var(--blue)}
+select{padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:8px}
+.road{background:var(--road);height:56px;border-radius:8px;margin:16px 0 8px;position:relative;overflow:hidden}
+.road::after{content:"";position:absolute;left:0;right:0;top:27px;border-top:3px dashed var(--line)}
+#bar{position:absolute;top:0;bottom:0;left:0;background:var(--line);opacity:.55}
+output{display:block;font-size:1.5rem;font-weight:800}
+.f{font-weight:500;border-left:4px solid var(--line);padding-left:10px;overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Монголд машинд юу тохиолддог вэ?</h1>
+<p>−30°C-ийн өвөл, мөстэй зам, өндөрлөг газар, шороон замын “гүвээ”. Бүгдийг нь физикээр тайлбарлая.</p>
+
+<section class="calc">
+<h2 style="margin-top:0">Тоормосны замаа тооцоол</h2>
+<label for="v">Хурд: <b id="vt"></b></label>
+<input id="v" type="range" min="10" max="120" step="5" value="60">
+<label for="mu">Замын байдал</label>
+<select id="mu"><option value="0.7">Хуурай асфальт (μ ≈ 0.7)</option><option value="0.25">Цастай зам (μ ≈ 0.25)</option><option value="0.1" selected>Мөс (μ ≈ 0.1)</option></select>
+<div class="road"><div id="bar"></div></div>
+<output id="d"></output>
+<p id="dd"></p>
+<p class="f">s = v·t + v² / (2μg)</p>
+<p>Хурд 2 дахин ихсэхэд тоормослох зам 4 дахин уртасна. Учир нь кинетик энерги E = mv²/2.</p>
+</section>
+
+<h2>Мөстэй эргэлт</h2>
+<p>Машиныг эргэлтэд тогтоох төвд тэмүүлэх хүчийг үрэлт өгдөг. Дээд хурд нь:</p>
+<p class="f">v = √(μgR)</p>
+<p>50 м радиустай эргэлтэд хуурай замд ойролцоогоор 67 км/ц, мөсөн дээр ердөө 25 км/ц.</p>
+
+<section class="calc">
+<h2 style="margin-top:0">Хүйтэнд дугуй “хийгүйддэг”</h2>
+<label for="t">Гадаа агаарын хэм: <b id="tt"></b></label>
+<input id="t" type="range" min="-40" max="30" value="-30">
+<output id="p"></output>
+<p>+20°C-д 2.2 бар болгож хийлсэн гэж тооцов (агаарын даралт 0.87 бар, Улаанбаатар орчим). Дугуйн эзлэхүүн бараг өөрчлөгдөхгүй тул абсолют даралт абсолют температурт пропорциональ:</p>
+<p class="f">p₁ / T₁ = p₂ / T₂</p>
+</section>
+
+<h2>Өглөө машин асахгүй байх</h2>
+<p>Хүйтэнд аккумуляторын химийн урвал удааширч, өгөх гүйдэл нь мэдэгдэхүйц буурна. Үүний зэрэгцээ хөдөлгүүрийн тос өтгөрч, дотоод үрэлт ихэснэ. Өөрөөр хэлбэл хүч багассан үед ажил нь нэмэгддэг.</p>
+
+<h2>Өндөрлөгт хүч суларна</h2>
+<p>Улаанбаатар далайн түвшнээс 1300 орчим метрт оршдог тул агаар нь сийрэг. Цилиндрт орох хүчилтөрөгч багасаж, турбогүй хөдөлгүүрийн чадал ойролцоогоор 12–15%-иар буурна.</p>
+
+<h2>Шороон замын гүвээ ба резонанс</h2>
+<p>Гүвээний давтамж хурд ба гүвээ хоорондын зайнаас хамаарна:</p>
+<p class="f">f = v / λ</p>
+<p>40 км/ц хурдтай, гүвээ 0.7 м зайтай бол f ≈ 16 Гц. Энэ нь дугуй, амортизаторын хувийн давтамж (ойролцоогоор 10–15 Гц)-тай ойр тул машин хүчтэй доргино. Хурд өөрчлөгдөхөд доргилт ч өөрчлөгддөг шалтгаан энэ.</p>
+
+<h2>Жолоочид хэрэгтэй дүгнэлт</h2>
+<p>Мөсөн дээр хурдаа эрт хасаж, зай барь. Хүйтэрмэгц дугуйн даралтаа хүйтэн дугуйд нь шалгаж, үйлдвэрийн зааврын хэмжээнд хүргэ.</p>
+<p style="color:var(--mute);margin-top:20px">Тоонууд нь сургалтын ойролцоо тооцоо. Бодит үр дүн машин, дугуй, замаас хамаарна.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function brake(){
+ const k=+$('v').value,v=k/3.6,mu=+$('mu').value,r=v,b=v*v/(2*mu*9.8),s=r+b;
+ $('vt').textContent=k+' км/ц';
+ $('d').textContent='Зогсох зам: '+Math.round(s)+' м';
+ $('dd').textContent='Хариу үйлдэл (1 с): '+Math.round(r)+' м, тоормослолт: '+Math.round(b)+' м. Зурвасын бүтэн урт 200 м.';
+ $('bar').style.width=Math.min(100,s/2)+'%';
+}
+function tire(){
+ const t=+$('t').value,a=.87,p=(2.2+a)*(273+t)/293-a;
+ $('tt').textContent=t+'°C';
+ $('p').textContent='Даралт: '+p.toFixed(2)+' бар';
+}
+$('v').oninput=$('mu').onchange=brake;$('t').oninput=tire;brake();tire();
+</script>
+</body>
+</html>
